@@ -7,16 +7,33 @@ import ContactForm from '../components/ContactForm.astro';
 <BaseLayout title="Visit">
   <PageHeader title="Visitor guide and tourism desk" subtitle="Plan your trip to Bago City." />
   <Section title="About Bago City">
-    <p class="max-w-2xl leading-relaxed"> is a coastal and agricultural component city in Negros Occidental, Philippines, located about 22 kilometers south of Bacolod. Celebrated as the "Home of Historical and Natural Treasures" and the "Boxing Capital of the Philippines," it played a pivotal role in the 1898 Negros Revolution and has produced multiple Olympic boxing medalists. Today, it is known for its major rice and sugarcane production as well as ecotourism spots ranging from riverfront parks to the foothills of Mount Kanlaon.</p>
+    <div class="max-w-3xl rounded-xl border-l-4 border-accent bg-ink/5 p-6 sm:p-8">
+      <p class="text-lg leading-relaxed">Bago City is a coastal and agricultural component city in Negros Occidental, Philippines, located about 22 kilometers south of Bacolod. Celebrated as the "Home of Historical and Natural Treasures" and the "Boxing Capital of the Philippines," it played a pivotal role in the 1898 Negros Revolution and has produced multiple Olympic boxing medalists. Today, it is known for its major rice and sugarcane production as well as ecotourism spots ranging from riverfront parks to the foothills of Mount Kanlaon.</p>
+    </div>
   </Section>
   <Section title="Practical information">
-    <dl class="space-y-4">
-      <div><dt class="font-semibold">How to get there</dt><dd>Bago is about 22 km south of Bacolod City. Fly into Bacolod–Silay Airport or arrive at a Bacolod port, then continue south by road.</dd></div>
-      <div><dt class="font-semibold">Best months to visit</dt><dd>December to April for drier weather. February and November for festivals.</dd></div>
-      <div><dt class="font-semibold">Tourism office hours</dt><dd>Please confirm with the Bago City Tourism Office before visiting.</dd></div>
+    <dl class="grid gap-4 md:grid-cols-3">
+      <div class="rounded-xl border border-brand/20 bg-ink/5 p-5">
+        <dt class="font-display text-xl text-heading">How to get there</dt>
+        <dd class="mt-3 leading-relaxed">Bago is about 22 km south of Bacolod City. Fly into Bacolod–Silay Airport or arrive at a Bacolod port, then continue south by road.</dd>
+      </div>
+      <div class="rounded-xl border border-brand/20 bg-ink/5 p-5">
+        <dt class="font-display text-xl text-heading">Best months to visit</dt>
+        <dd class="mt-3 leading-relaxed">December to April for drier weather. February and November for festivals.</dd>
+      </div>
+      <div class="rounded-xl border border-brand/20 bg-ink/5 p-5">
+        <dt class="font-display text-xl text-heading">Tourism office hours</dt>
+        <dd class="mt-3 leading-relaxed">Please confirm with the Bago City Tourism Office before visiting.</dd>
+      </div>
     </dl>
   </Section>
   <Section title="Inquiries and feedback">
-    <ContactForm />
+    <div class="grid gap-6 rounded-xl border border-brand/20 bg-ink/5 p-5 sm:p-8 lg:grid-cols-[1fr_1.2fr] lg:gap-10">
+      <div>
+        <h3 class="font-display text-2xl text-heading">Plan ahead</h3>
+        <p class="mt-3 max-w-md leading-relaxed">Confirm event schedules and tourism office hours before you travel. For questions or feedback, send a message using the form.</p>
+      </div>
+      <ContactForm />
+    </div>
   </Section>
 </BaseLayout>
