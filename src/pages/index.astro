@@ -20,27 +20,34 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <img class="h-48 w-full object-cover" src="/images/bantayan-park-aerial.jpg" alt="Aerial view of Bantayan Park beside the water" loading="lazy" />
         <div class="p-5">
           <h3 class="font-display text-xl text-heading">Bantayan Park</h3>
-          <p class="mt-2 leading-relaxed">Take in the park's tree-lined waterfront and open views.</p>
-          <a class="mt-4 inline-block font-semibold text-heading underline" href="/landmarks">Explore landmarks</a>
+          <p class="mt-2 leading-relaxed">Bantayan Park in Bago City, Negros Occidental, began as a riverfront lookout and port area taking its name from the Hiligaynon word balantayan ("watchpoint" or "waiting area") before playing a key role in the 1898 Negros Revolution and evolving into a modern 22-hectare riverside park.</p>
         </div>
       </article>
       <article class="overflow-hidden rounded-lg border border-brand/20 bg-white/50">
         <img class="h-48 w-full object-cover" src="/images/waterfall.jpg" alt="Waterfall cascading into a pool surrounded by tropical greenery" loading="lazy" />
         <div class="p-5">
           <h3 class="font-display text-xl text-heading">Waterfall escape</h3>
-          <p class="mt-2 leading-relaxed">Enjoy lush scenery and the refreshing sound of cascading water.</p>
-          <a class="mt-4 inline-block font-semibold text-heading underline" href="/visit">Plan your visit</a>
+          <p class="mt-2 leading-relaxed">Head to the highland barangays of Bago City, Negros Occidental especially Barangay Mailum for a cool waterfall escape, as highlighted in this Mailum Falls Nature Escape Feature. Most of these spots sit roughly 50 to 60 minutes south of Victorias by car, tucked into lush forest trails and the slopes near Mount Kanlaon.</p>
         </div>
       </article>
       <article class="overflow-hidden rounded-lg border border-brand/20 bg-white/50">
         <img class="h-48 w-full object-cover" src="/images/riverside-promenade.jpg" alt="Paved riverside promenade lined with trees and benches" loading="lazy" />
         <div class="p-5">
           <h3 class="font-display text-xl text-heading">Riverside promenade</h3>
-          <p class="mt-2 leading-relaxed">Take a relaxing walk along the waterfront beneath the trees.</p>
-          <a class="mt-4 inline-block font-semibold text-heading underline" href="/visit">Plan your visit</a>
+          <p class="mt-2 leading-relaxed">Bantayan Park (also known as the Bago River Esplanade/Baywalk), a public waterfront park along the Bago River near the city proper in Barangay Población with reviews and visitor info on the Bantayan Park Travel Guide.</p>
         </div>
       </article>
     </div>
-    <p class="mt-6">See all <a class="underline" href="/landmarks">landmarks</a> and <a class="underline" href="/festivals">festivals</a>, or <a class="underline" href="/visit">plan your visit</a>.</p>
+    <div class="mt-8 flex flex-col gap-5 rounded-xl border-l-4 border-accent bg-brand p-5 text-on-brand shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-6">
+      <div>
+        <h3 class="font-display text-xl">Continue exploring</h3>
+        <p class="mt-1 text-sm">Find more places, celebrations, and visitor information.</p>
+      </div>
+      <nav aria-label="Explore more of Bago City" class="flex flex-wrap gap-2">
+        <a class="rounded-md border border-on-brand/30 px-4 py-2 text-sm font-semibold transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href="/landmarks">Landmarks</a>
+        <a class="rounded-md border border-on-brand/30 px-4 py-2 text-sm font-semibold transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href="/festivals">Festivals</a>
+        <a class="rounded-md border border-on-brand/30 px-4 py-2 text-sm font-semibold transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href="/visit">Plan your visit</a>
+      </nav>
+    </div>
   </section>
 </BaseLayout>

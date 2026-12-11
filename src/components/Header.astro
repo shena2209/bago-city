@@ -20,5 +20,12 @@ const path = Astro.url.pathname.replace(/(.)\/$/, '$1');
         </li>
       ))}
     </ul>
+    <button id="theme-toggle" type="button" class="rounded border border-accent px-3 py-1 text-sm">Toggle dark mode</button>
   </nav>
 </header>
+<script>
+  document.querySelector('#theme-toggle')?.addEventListener('click', () => {
+    const dark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+  });
+</script>

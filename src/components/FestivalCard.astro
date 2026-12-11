@@ -1,0 +1,9 @@
+---
+const { name, when, text, image } = Astro.props;
+---
+<article class="reveal border-l-4 border-accent py-2 pl-5">
+  {image && <img src={image} alt={name} loading="lazy" class="mb-4 h-56 w-full rounded object-cover" />}
+  <p class="font-semibold">{when}</p>
+  <h3 class="font-display text-xl text-heading">{name}</h3>
+  <p class="mt-2">{text}</p>
+</article>

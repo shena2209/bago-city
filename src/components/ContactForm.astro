@@ -1,0 +1,16 @@
+<form id="inquiry" class="grid max-w-xl gap-4">
+  <label>Name <input name="name" required class="field" /></label>
+  <label>Email <input name="email" type="email" required class="field" /></label>
+  <label>Message <textarea name="message" rows="5" required maxlength="1000" class="field"></textarea></label>
+  <button class="justify-self-start rounded bg-accent px-6 py-3 font-semibold text-on-accent">Send inquiry</button>
+  <p id="form-status" role="status"></p>
+</form>
+<script>
+  document.querySelector('#inquiry')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.querySelector('#form-status')!.textContent = 'This form is not connected yet, so your message was not sent.';
+  });
+</script>
+<style is:global>
+  .field { display: block; width: 100%; margin-top: .25rem; padding: .6rem; border: 1px solid currentColor; border-radius: .25rem; background: transparent; }
+</style>

@@ -1,0 +1,11 @@
+---
+const { name, type, location, text, image } = Astro.props;
+---
+<article class="reveal flex flex-col overflow-hidden rounded-lg border-l-4 border-heading bg-ink/5 sm:flex-row">
+  {image && <img src={image} alt={name} loading="lazy" class="h-52 w-full shrink-0 object-cover sm:w-64" />}
+  <div class="p-5">
+    <h3 class="font-display text-xl text-heading">{name}</h3>
+    <p class="text-sm opacity-80">{type}, {location}</p>
+    <p class="mt-3">{text}</p>
+  </div>
+</article>

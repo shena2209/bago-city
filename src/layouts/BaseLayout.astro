@@ -12,8 +12,15 @@ const { title, description = 'A guide to the heritage, nature and festivals of B
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{title} | Bago City Guide</title>
+    <script is:inline>
+      let theme = null;
+      try { theme = localStorage.getItem('theme'); } catch {}
+      if (theme === 'dark' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches))
+        document.documentElement.classList.add('dark');
+    </script>
   </head>
   <body class="flex min-h-screen flex-col">
+    <div id="progress" aria-hidden="true" class="fixed inset-x-0 top-0 z-50 h-1 origin-left bg-accent" style="transform: scaleX(0)"></div>
     <Header />
     <main class="flex-1">
       <slot />
