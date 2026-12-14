@@ -6,7 +6,11 @@ import LandmarkCard from '../components/LandmarkCard.astro';
 import { landmarks } from '../data/landmarks.js';
 ---
 <BaseLayout title="Landmarks">
-  <PageHeader title="Heritage and landmarks" subtitle="History and nature across Bago City." />
+  <PageHeader
+    title="Heritage and landmarks"
+    subtitle="History and nature across Bago City."
+    backgroundImage="/images/bago-city-landmarks-3.jpg"
+  />
   <Section title="Places to see">
     <div class="grid gap-4">
       {landmarks.map((item) => <LandmarkCard {...item} />)}

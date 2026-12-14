@@ -1,14 +1,54 @@
-<form id="inquiry" class="grid max-w-xl gap-4">
-  <label>Name <input name="name" required class="field" /></label>
+<form id="inquiry" class="grid max-w-xl gap-4" action="/api/contact" method="post">
+  <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+  <label>Name <input name="name" value="Shena" required class="field" /></label>
   <label>Email <input name="email" type="email" required class="field" /></label>
   <label>Message <textarea name="message" rows="5" required maxlength="1000" class="field"></textarea></label>
-  <button class="justify-self-start rounded bg-accent px-6 py-3 font-semibold text-on-accent">Send inquiry</button>
-  <p id="form-status" role="status"></p>
+  <div class="flex flex-wrap items-center gap-4">
+    <button type="submit" class="justify-self-start rounded bg-accent px-6 py-3 font-semibold text-on-accent">Send</button>
+    <div id="form-status" class="min-w-0 flex-1" role="status" aria-live="polite"></div>
+  </div>
 </form>
 <script>
-  document.querySelector('#inquiry')?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    document.querySelector('#form-status')!.textContent = 'This form is not connected yet, so your message was not sent.';
+  const form = document.querySelector<HTMLFormElement>('#inquiry');
+  const status = document.querySelector<HTMLDivElement>('#form-status');
+  const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!status || !button) return;
+
+    button.disabled = true;
+    button.textContent = 'Sending...';
+    status.textContent = '';
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || 'The message could not be sent.');
+      }
+
+      form.reset();
+      const title = document.createElement('strong');
+      title.className = 'font-display text-xl text-heading';
+      title.textContent = 'Thank you!';
+      status.replaceChildren(
+        title,
+        document.createTextNode(' Your message was sent. I will get back to you soon.'),
+      );
+    } catch (error) {
+      status.textContent = error instanceof Error
+        ? error.message
+        : 'The message could not be sent. Please try again.';
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Send';
+    }
   });
 </script>
 <style is:global>

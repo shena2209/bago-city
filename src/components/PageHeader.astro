@@ -1,7 +1,31 @@
 ---
-const { title, subtitle } = Astro.props;
+const { title, subtitle, backgroundImage } = Astro.props;
+const backgroundStyle = backgroundImage
+  ? `background-image: linear-gradient(90deg, rgba(17, 40, 35, 0.9) 0%, rgba(17, 40, 35, 0.68) 52%, rgba(17, 40, 35, 0.16) 100%), url('${backgroundImage}'); background-size: cover; background-position: center 50%;`
+  : undefined;
 ---
-<header class="page-header border-b-8 border-accent px-5 py-16 text-center">
-  <h1 class="text-4xl sm:text-5xl">{title}</h1>
-  <p class="mt-3">{subtitle}</p>
+<header
+  class:list={[
+    'page-header border-b-8 border-accent',
+    backgroundImage
+      ? 'flex min-h-[34rem] items-center px-5 py-20 text-left text-white sm:px-8 lg:min-h-[36rem]'
+      : 'px-5 py-16 text-center',
+  ]}
+  style={backgroundStyle}
+>
+  {backgroundImage ? (
+    <div class="mx-auto w-full max-w-6xl">
+      <div class="max-w-2xl">
+        <p class="mb-5 text-xs font-bold tracking-[0.2em] text-accent sm:text-sm">NEGROS OCCIDENTAL · PHILIPPINES</p>
+        <h1 class="text-5xl !text-white sm:text-6xl lg:text-7xl">{title}</h1>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl">{subtitle}</p>
+        <slot />
+      </div>
+    </div>
+  ) : (
+    <>
+      <h1 class="text-4xl sm:text-5xl">{title}</h1>
+      <p class="mt-3">{subtitle}</p>
+    </>
+  )}
 </header>

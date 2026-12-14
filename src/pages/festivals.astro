@@ -6,7 +6,11 @@ import FestivalCard from '../components/FestivalCard.astro';
 import { festivals } from '../data/festivals.js';
 ---
 <BaseLayout title="Festivals">
-  <PageHeader title="Festivals and cultural calendar" subtitle="When Bago celebrates." />
+  <PageHeader
+    title="Festivals and cultural calendar"
+    subtitle="When Bago celebrates."
+    backgroundImage="/images/bago-city-festivals-tall.jpg"
+  />
   <Section title="Annual events">
     <div class="grid gap-4">
       {festivals.map((item) => <FestivalCard {...item} />)}
