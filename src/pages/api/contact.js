@@ -1,7 +1,3 @@
-import { Resend } from "resend";
-import { RESEND_API_KEY, CONTACT_TO_EMAIL } from "astro:env/server";
-
-
 export const prerender = false;
 
 function escapeHtml(value) {
@@ -14,45 +10,47 @@ function escapeHtml(value) {
 }
 
 export async function POST({ request }) {
-    const formData = await request.formData();
-
-
-    if (formData.get("website")) {
-        return Response.json({ ok: true });
-    }
-
-
-    const name = String(formData.get("name") ?? "").trim();
-    const email = String(formData.get("email") ?? "").trim();
-    const message = String(formData.get("message") ?? "").trim();
-    const emailLooksValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-
-    if (
-        !name ||
-        !emailLooksValid ||
-        !message ||
-        name.length > 100 ||
-        message.length > 2000
-    ) {
-        return Response.json(
-            { ok: false, error: "Please enter a valid name, email, and message." },
-            { status: 400 }
-        );
-    }
-
-
-    if (!RESEND_API_KEY || !CONTACT_TO_EMAIL) {
-        console.error("Missing RESEND_API_KEY or CONTACT_TO_EMAIL");
-        return Response.json(
-            { ok: false, error: "The inquiry service is currently unavailable." },
-            { status: 503 }
-        );
-    }
-
-
-    const resend = new Resend(RESEND_API_KEY);
     try {
+        const formData = await request.formData();
+
+
+        if (formData.get("website")) {
+            return Response.json({ ok: true });
+        }
+
+
+        const name = String(formData.get("name") ?? "").trim();
+        const email = String(formData.get("email") ?? "").trim();
+        const message = String(formData.get("message") ?? "").trim();
+        const emailLooksValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+
+        if (
+            !name ||
+            !emailLooksValid ||
+            !message ||
+            name.length > 100 ||
+            message.length > 2000
+        ) {
+            return Response.json(
+                { ok: false, error: "Please enter a valid name, email, and message." },
+                { status: 400 }
+            );
+        }
+
+
+        const { RESEND_API_KEY, CONTACT_TO_EMAIL } = await import("astro:env/server");
+        if (!RESEND_API_KEY || !CONTACT_TO_EMAIL) {
+            console.error("Missing RESEND_API_KEY or CONTACT_TO_EMAIL");
+            return Response.json(
+                { ok: false, error: "The message service is not configured. Please try again later." },
+                { status: 503 }
+            );
+        }
+
+
+        const { Resend } = await import("resend");
+        const resend = new Resend(RESEND_API_KEY);
         const safeName = escapeHtml(name);
         const safeEmail = escapeHtml(email);
         const safeMessage = escapeHtml(message).replaceAll("\n", "<br>");
@@ -119,10 +117,10 @@ export async function POST({ request }) {
 
         return Response.json({ ok: true });
     } catch (error) {
-        console.error(error);
+        console.error("Contact form request failed:", error);
         return Response.json(
-            { ok: false, error: "The message could not be sent. Please try again." },
-            { status: 502 }
+            { ok: false, error: "The message could not be sent due to a server error. Please try again later." },
+            { status: 500 }
         );
     }
 }
