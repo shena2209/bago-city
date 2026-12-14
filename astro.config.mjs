@@ -14,6 +14,9 @@ export default defineConfig({
     }
   },
   vite: {
+    ssr: {
+      noExternal: ['@oslojs/encoding']
+    },
     plugins: [tailwindcss()]
   }
 });
